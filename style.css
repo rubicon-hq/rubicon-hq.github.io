@@ -42,17 +42,84 @@ nav .home { font: 26px/1 "Instrument Serif", Georgia, serif; margin-inline-end: 
 .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; margin-block-start: clamp(56px, 7vw, 100px); }
 .features h2 { font-size: 34px; margin-block: 20px 8px; }
 
-.plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-block-start: 36px; }
-.plan section { border-block-start: 4px solid var(--line); padding-block-start: 16px; }
-.plan .now { border-color: var(--gold); }
-.plan h3 { font: 30px/1.1 "Instrument Serif", Georgia, serif; }
-.plan dt { font-weight: 650; margin-block-start: 16px; }
-.plan dd { color: var(--soft); }
-.plan .done { grid-column: 1 / -1; }
-.plan .done dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
-.plan .done dl > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); padding-block: 12px; border-block-end: 1px solid var(--line); }
-.plan .done dt { margin: 0; grid-column: 2; }
-.plan .done dt span { position: absolute; margin-inline-start: -58px; font-weight: 400; font-variant-numeric: tabular-nums; }
+/* The roadmap (roadmap.js). Still: the finished bridge, and the updates under it. */
+.plan { background: var(--black); color: var(--cream); }
+.plan .stage { position: relative; overflow: clip; display: flex; flex-direction: column; padding-block: clamp(56px, 7vw, 100px); }
+.plan .words { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 64px; }
+.plan .first { grid-column: 1 / -1; }
+.plan h2 { font-size: clamp(44px, 6vw, 84px); }
+.plan h3 { font: clamp(32px, 4.4vw, 60px)/1.02 "Instrument Serif", Georgia, serif; text-wrap: balance; }
+.plan .about > * + * { margin-block-start: 12px; }
+.plan .about p { max-width: 44ch; }
+.plan .which { color: #cfc4b0; font-size: 15px; }
+.plan .which strong { display: block; color: var(--gold); font-weight: 500; }
+.plan .hint { color: var(--gold); }
+.plan dl { display: grid; gap: 14px; margin-block-start: 20px; }
+.plan dt { font-weight: 650; }
+.plan dd { color: #cfc4b0; }
+.plan :is(.hint, .steps-bar) { display: none; }
+.river { display: block; width: 100%; margin-block: calc(-1 * clamp(56px, 7vw, 100px)) 40px; order: -1; }
+.plan:not(.moves) .river { height: clamp(240px, 30vw, 400px); mask-image: linear-gradient(transparent, #000 45%); }
+
+/* Moving: one window tall, the words above, the river below (--share of it, set by roadmap.js). */
+.plan.moves .stage { position: sticky; inset-block-start: 0; height: 100vh; height: 100svh; min-height: 420px; padding: 0; }
+.plan.moves .river { position: absolute; inset: 0; height: 100%; margin: 0; }
+.plan.moves .words { position: relative; flex: 0 0 calc((1 - var(--share)) * 100%); padding-block-start: clamp(28px, 7svh, 84px); grid-template-columns: minmax(0, 1fr); }
+.plan.moves .words > li { grid-area: 1 / 1; align-self: start; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px 64px; opacity: 0; translate: 0 10px; pointer-events: none; user-select: none; transition: opacity 0.18s, translate 0.18s; }
+.plan.moves .words > .on { opacity: 1; translate: 0; pointer-events: auto; user-select: auto; transition: opacity 0.4s 0.16s, translate 0.5s 0.16s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.plan.moves dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; margin: 0; align-content: start; }
+.plan.moves :is(dt, dd) { line-height: 1.4; }
+.plan.moves dd { font-size: 16px; }
+.plan.moves .hint { display: block; }
+.plan.moves .steps-bar { display: block; position: absolute; inset: auto 0 0; padding-block: 26px 14px; background: linear-gradient(transparent, rgb(20 23 29 / 0.82) 45%); }
+.steps-bar .wrap { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.steps-bar button { appearance: none; border: 0; background: none; color: #cfc4b0; font: 500 15px/1.25 "Instrument Sans", system-ui, sans-serif; text-align: start; padding: 14px 0 12px; cursor: pointer; display: grid; align-content: start; gap: 9px; }
+.steps-bar button::before { content: ""; height: 3px; border-radius: 2px; background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 / calc(var(--part, 0) * 100%) 100%, #4a4e57; }
+.steps-bar button:hover { color: var(--cream); }
+.steps-bar [aria-current] { color: var(--gold); }
+
+.river .s0 { fill: #d3c6ac; } .river .s1 { fill: #c6b89c; } .river .s2 { fill: #ddd1b9; } .river .s3 { fill: #b9ab8f; } .river .s4 { fill: #efe4cd; } .river .s5 { fill: #e3d7bf; }
+#stones path { stroke: #3a3730; stroke-width: 1.6; }
+.river .key path { fill: var(--gold); }
+.legion text { font: 34px/1 "Instrument Serif", Georgia, serif; fill: var(--black); }
+.river .key text { font: 25px/1 "Instrument Serif", Georgia, serif; fill: var(--black); }
+.river .plan-lines { fill: none; stroke: var(--gold); stroke-opacity: 0.55; stroke-width: 1.6; stroke-dasharray: 7 8; }
+.river .stars { fill: var(--cream); opacity: 0.7; }
+.river .disc { fill: var(--gold); }
+.river .hill-far { fill: #262c37; }
+.river .hill { fill: #1e232d; }
+.river .road { fill: #6d6555; }
+.river .tree { fill: #35402f; }
+.river .cloth { fill: #cbbfa7; } .river .cloth-side { fill: #a2977f; } .river .dark { fill: #2b2a28; }
+.river .city { fill: #4a4438; }
+.river .wall { fill: #c9bca1; } .river .col { fill: #e3d7bf; } .river .deep { fill: #6b6251; }
+.river .glints { fill: none; stroke: #f7ecd9; stroke-width: 1.6; stroke-linecap: round; opacity: 0.32; }
+.river .glints path { animation: glint 9s var(--d) ease-in-out infinite alternate; }
+.plan:not(.moves.near) .glints path { animation-play-state: paused; }
+@keyframes glint { from { transform: translateX(-26px); opacity: 0.15; } 50% { opacity: 1; } to { transform: translateX(26px); opacity: 0.2; } }
+.legion .leg { fill: #b9a98c; } .legion .coat { fill: #8a7a5c; } .legion .skin { fill: #d9b48c; } .legion .steel { fill: var(--cream); } .legion .crest { fill: var(--gold); }
+.legion .pole { fill: none; stroke: #d3c6ac; stroke-width: 2.4; stroke-linecap: round; }
+.legion .shield, .legion .banner { fill: var(--gold); stroke: var(--black); stroke-width: 1.4; }
+.legion .mark { fill: none; stroke: var(--black); stroke-width: 2; stroke-linecap: round; }
+.legion .arm { fill: none; stroke: #d9b48c; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* After the bridge: what has no order, and what is done. */
+.after { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(40px, 6vw, 72px) 64px; interpolate-size: allow-keywords; }
+.after p { margin-block-start: 14px; color: var(--soft); max-width: 40ch; }
+.folds details { border-block-end: 1px solid var(--line); }
+.folds summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; font: 27px/1.15 "Instrument Serif", Georgia, serif; cursor: pointer; list-style: none; }
+.folds summary::-webkit-details-marker { display: none; }
+.folds summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-inline-end: 6px; border: solid var(--link); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 0.25s; }
+.folds [open] summary::after { rotate: 225deg; }
+.folds summary:hover { color: var(--link); }
+.folds details::details-content { height: 0; overflow: clip; transition: height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), content-visibility 0.35s allow-discrete; }
+.folds details[open]::details-content { height: auto; }
+.folds dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; padding-block: 6px 28px; }
+.folds dt { font-weight: 650; }
+.folds dd { color: var(--soft); }
+.folds .done { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.folds .done > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); }
+.folds .done dt { font-variant-numeric: tabular-nums; }
 
 .two { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px 64px; }
 .news { margin-block-start: 28px; }
@@ -75,13 +142,24 @@ footer a { color: var(--cream); padding-block: 10px; }
 footer img { width: 44px; margin-inline-end: auto; }
 
 @media (max-width: 900px) {
-  .plan { grid-template-columns: minmax(0, 1fr); }
-  .two, .big > div { grid-template-columns: minmax(0, 1fr); }
+  .steps-bar button { font-size: 14px; hyphens: auto; }
+  .two, .after, .big > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   nav a:not(.home, .lang) { display: none; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero > div { padding-block-end: 0; }
   .head { width: 92%; margin-block: 12px -8%; }
-  .features, .plan .done dl { grid-template-columns: minmax(0, 1fr); }
+  .features, .plan .words, .folds dl { grid-template-columns: minmax(0, 1fr); }
+  .plan.moves .words { padding-block-start: 24px; }
+  .plan.moves .words > li, .plan.moves dl { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .plan.moves dl { gap: 9px; }
+  .plan.moves .about > * + * { margin-block-start: 6px; }
+  .plan.moves .about p:last-child { line-height: 1.4; }
+  .plan.moves dd { font-size: 15px; line-height: 1.35; }
+  .steps-bar span { display: none; }
+  .steps-bar button { padding-block: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folds summary::after, .folds details::details-content { transition: none; }
 }
